@@ -1,0 +1,14 @@
+{
+  "name": "job-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

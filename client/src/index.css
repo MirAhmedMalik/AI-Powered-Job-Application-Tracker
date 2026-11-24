@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* dark mode = .dark class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Design tokens
+   - Spacing: 8px rhythm (2, 4, 6, 8 = 8, 16, 24, 32px). 4px steps only inside controls.
+   - Radius:  md 6 controls, lg 8 inner panels, 2xl 12 cards, 3xl 16 dialogs.
+   - Shadow:  xs cards, sm hover, md popovers, lg dialogs.
+   - Color:   neutral surfaces, ink for primary actions, one accent for focus,
+              links and selection. Status colors live in lib/constants.js.
+   ========================================================================== */
+:root {
+  --bg: #fafafb;
+  --surface: #ffffff;
+  --surface-2: #f3f3f5;
+  --border: #e5e5ea;
+  --border-strong: #d3d3da;
+  --text: #17171c;
+  --muted: #5f5f6b;
+  --primary: #1b1b22;
+  --primary-hover: #34343f;
+  --primary-fg: #ffffff;
+  --primary-soft: #f0f0f3;
+  --accent: #4650b8;
+  --accent-soft: #eef0fb;
+  --ring: #5a64d2;
+  --danger: #bf2f3a;
+  --danger-soft: #fcefef;
+  --success: #1a7a50;
+  --warning: #95590b;
+  --overlay: rgb(17 17 22 / 0.4);
+  --shadow-color: 24 24 40;
+  --shadow-strength: 0.06;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d0d10;
+  --surface: #141418;
+  --surface-2: #1c1c22;
+  --border: #27272f;
+  --border-strong: #3a3a45;
+  --text: #ececf0;
+  --muted: #9c9ca8;
+  --primary: #ececf0;
+  --primary-hover: #cfcfd8;
+  --primary-fg: #17171c;
+  --primary-soft: #212128;
+  --accent: #98a0f5;
+  --accent-soft: #1d1f36;
+  --ring: #7f88ee;
+  --danger: #f1767f;
+  --danger-soft: #2a1619;
+  --success: #56c493;
+  --warning: #e2a552;
+  --overlay: rgb(0 0 0 / 0.6);
+  --shadow-color: 0 0 0;
+  --shadow-strength: 0.4;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-overlay: var(--overlay);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* only two weights above regular: 500 and 600 */
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+
+  --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / calc(var(--shadow-strength) * 0.8));
+  --shadow-sm: 0 1px 3px rgb(var(--shadow-color) / var(--shadow-strength)), 0 1px 2px rgb(var(--shadow-color) / var(--shadow-strength));
+  --shadow-md: 0 4px 16px rgb(var(--shadow-color) / calc(var(--shadow-strength) * 1.6)), 0 1px 3px rgb(var(--shadow-color) / var(--shadow-strength));
+  --shadow-lg: 0 16px 48px rgb(var(--shadow-color) / calc(var(--shadow-strength) * 2.4)), 0 2px 8px rgb(var(--shadow-color) / var(--shadow-strength));
+}
+
+@theme {
+  --animate-fade-in: fade-in 0.16s ease-out;
+  --animate-fade-out: fade-out 0.12s ease-in forwards;
+  --animate-slide-up: slide-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-down: slide-down 0.14s ease-in forwards;
+  --animate-scale-in: scale-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-scale-out: scale-out 0.12s ease-in forwards;
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes slide-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes slide-down { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(8px); } }
+  @keyframes scale-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes scale-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.97); } }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-bg text-fg font-sans antialiased; }
+  * { border-color: var(--border); }
+  h1, h2, h3 { text-wrap: balance; }
+  button, select, summary, [role="radio"], [role="menuitem"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  ::selection { background: color-mix(in srgb, var(--ring) 28%, transparent); }
+}
+
+/* ---------- Component classes ----------
+   The React components in components/ui wrap these classes. Because they sit in
+   the components layer, a utility passed in className always wins. */
+@layer components {
+  .card { @apply bg-surface border border-border rounded-2xl shadow-xs; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 h-9 pointer-coarse:h-10 text-sm font-medium
+      transition-colors duration-150 select-none whitespace-nowrap shrink-0
+      disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-sm { @apply h-8 px-2.5 text-[13px]; }
+  .btn-lg { @apply h-11 px-5 text-[15px] rounded-lg; }
+  .btn-icon { @apply size-9 px-0; }
+  .btn-primary { @apply bg-primary text-primary-fg hover:bg-primary-hover; }
+  .btn-secondary { @apply bg-surface text-fg border border-border-strong hover:bg-surface-2; }
+  .btn-ghost { @apply text-muted hover:text-fg hover:bg-surface-2; }
+  .btn-danger { @apply bg-[#bf2f3a] text-white hover:bg-[#a42731]; }
+
+  .link { @apply font-medium text-accent hover:underline underline-offset-4 rounded-sm; }
+
+  .input {
+    @apply w-full h-9 pointer-coarse:h-10 rounded-md border border-border-strong bg-surface px-3 text-sm pointer-coarse:text-base text-fg
+      placeholder:text-muted/80 transition-[border-color,box-shadow]
+      focus:outline-none focus:border-ring focus:ring-3 focus:ring-ring/20
+      disabled:opacity-70 disabled:bg-surface-2 disabled:cursor-not-allowed;
+  }
+  textarea.input { @apply h-auto py-2 leading-relaxed; }
+  select.input {
+    @apply pr-8 cursor-pointer appearance-none bg-no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a8a96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.5rem center;
+  }
+  .input[aria-invalid="true"] { @apply border-danger focus:ring-danger/20; }
+  input[type="search"].input::-webkit-search-cancel-button { display: none; }
+
+  .label { @apply block text-sm font-medium text-fg mb-1.5; }
+  .hint { @apply text-[13px] text-muted mt-1.5; }
+  .field-error { @apply text-[13px] text-danger mt-1.5; }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+
+  .skeleton { @apply animate-pulse rounded-md bg-surface-2; }
+
+  .nav-link {
+    @apply flex items-center gap-2.5 rounded-md px-2.5 h-9 text-sm font-medium text-muted transition-colors
+      hover:bg-surface-2 hover:text-fg;
+  }
+  .nav-link.active { @apply bg-surface-2 text-fg; }
+  .nav-link.active svg { @apply text-accent; }
+
+  .menu-item {
+    @apply flex items-center gap-2.5 rounded-md px-2 h-8 pointer-coarse:h-10 text-sm text-fg outline-none cursor-pointer select-none
+      data-[highlighted]:bg-surface-2 data-[disabled]:opacity-50;
+  }
+
+  .kbd {
+    @apply inline-grid place-items-center min-w-5 h-5 px-1 rounded-sm border border-border bg-surface-2
+      text-[11px] font-medium text-muted font-sans;
+  }
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

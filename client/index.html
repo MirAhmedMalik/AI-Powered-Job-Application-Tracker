@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Track every job application, follow-up and interview in one place. Board, calendar, analytics, email reminders and AI preparation tools." />
+    <meta name="theme-color" content="#fafafb" />
+    <title>JobTracker: every application in one place</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- apply saved theme before paint (no white flash in dark mode) -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme") || "system";
+          var dark = t === "dark" || (t === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

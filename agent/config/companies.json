@@ -1,0 +1,22 @@
+{
+  "_help": "Public job boards to read. Use the slug from the board address: boards.greenhouse.io/SLUG or jobs.lever.co/SLUG. Only titles that match title_keywords are kept.",
+  "greenhouse": [
+    { "slug": "gitlab", "name": "GitLab" },
+    { "slug": "grafanalabs", "name": "Grafana Labs" },
+    { "slug": "canonical", "name": "Canonical" },
+    { "slug": "mozilla", "name": "Mozilla" },
+    { "slug": "duolingo", "name": "Duolingo" },
+    { "slug": "figma", "name": "Figma" }
+  ],
+  "lever": [
+    { "slug": "spotify", "name": "Spotify" },
+    { "slug": "palantir", "name": "Palantir" },
+    { "slug": "matchgroup", "name": "Match Group" }
+  ],
+  "title_keywords": [
+    "engineer", "developer", "software", "frontend", "front end", "front-end", "backend", "back end", "back-end", "full stack", "full-stack",
+    "fullstack", "web", "mobile", "android", "ios", "data", "machine learning", "ml", "ai", "devops", "sre", "reliability", "cloud", "security",
+    "qa", "test", "designer", "ux", "ui", "product design", "intern", "internship", "graduate", "junior", "technical writer", "support engineer"
+  ],
+  "max_jobs_per_board": 120
+}

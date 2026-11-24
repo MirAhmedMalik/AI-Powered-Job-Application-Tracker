@@ -1,0 +1,36 @@
+# Optional: API + agent + a local MongoDB, no Atlas needed.
+#   JWT_SECRET=$(openssl rand -hex 32) AGENT_SECRET=$(openssl rand -hex 32) docker compose up --build
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 })"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./server
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: development # plain http on localhost: secure cookies would be dropped
+      MONGO_URI: mongodb://mongo:27017/jobtracker
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET to 32 or more random characters}
+      CLIENT_URL: http://localhost:5173
+      AGENT_URL: http://agent:8000
+      AGENT_SECRET: ${AGENT_SECRET:?set AGENT_SECRET to 32 or more random characters}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  # no ports: only the API can reach it
+  agent:
+    build: ./agent
+    environment:
+      AGENT_SECRET: ${AGENT_SECRET:?set AGENT_SECRET to 32 or more random characters}
+
+volumes:
+  mongo-data:

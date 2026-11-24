@@ -1,0 +1,26 @@
+# Render Blueprint for the API (optional: you can also create the service by hand, see README)
+services:
+  - type: web
+    name: job-tracker-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY # 2 = Vercel rewrite + Render. Use 1 if the browser calls Render directly
+        value: 2
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
