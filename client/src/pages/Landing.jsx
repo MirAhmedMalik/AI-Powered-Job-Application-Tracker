@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CalendarDays, Command, FileDown, History, Smartphone, UsersRound } from "lucide-react";
+import { CalendarDays, ClipboardCheck, Command, FileDown, Gauge, History, Search, Smartphone, UsersRound } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { Button, Logo } from "../components/ui";
 import ThemeToggle from "../components/layout/ThemeToggle";
@@ -27,6 +27,9 @@ const FEATURES = [
 ];
 
 const DETAILS = [
+  { icon: Search, title: "Job finder", text: "Ads from public job boards in one list, always with a link to the source." },
+  { icon: Gauge, title: "Match scores", text: "Upload your CV and see how well each ad fits, with the reason." },
+  { icon: ClipboardCheck, title: "Prepared applications", text: "The agent fills in a form, stops, and waits for your approval. You press Submit." },
   { icon: CalendarDays, title: "Calendar", text: "Follow-ups and interviews on one month view." },
   { icon: UsersRound, title: "Contacts", text: "Recruiter names, emails and phone numbers stay with the job." },
   { icon: History, title: "Status history", text: "Every move from applied to offer is dated for you." },
@@ -51,6 +54,7 @@ export default function Landing() {
         <div className={`${container} h-14 flex items-center justify-between gap-4`}>
           <Logo />
           <nav className="flex items-center gap-1" aria-label="Main">
+            <Button asChild variant="ghost" className="hidden sm:inline-flex"><Link to="/find">Find jobs</Link></Button>
             <a href="#features" className="btn btn-ghost hidden md:inline-flex">Features</a>
             <a href="#how" className="btn btn-ghost hidden md:inline-flex">How it works</a>
             <ThemeToggle />

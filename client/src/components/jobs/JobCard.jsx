@@ -51,10 +51,11 @@ function JobCard({ job, draggable = false, showStatus = false, ...actions }) {
 
       {meta.length > 0 && <p className="mt-2 text-[13px] text-muted">{meta.join(", ")}</p>}
 
-      {(next || showStatus || job.priority === "High") && (
+      {(next || showStatus || job.priority === "High" || job.matchScore != null) && (
         <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           {showStatus && <StatusBadge status={job.status} />}
           {job.priority === "High" && <PriorityBadge priority="High" />}
+          {job.matchScore != null && <span className="badge border border-border">{job.matchScore}% match</span>}
           {next && (
             <p className={cn("text-[13px] inline-flex items-center gap-1.5", next.due ? "font-medium text-danger" : "text-fg")}>
               <Icon className="size-3.5 shrink-0" aria-hidden /> {next.text}

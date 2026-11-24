@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { ChevronsUpDown, Search } from "lucide-react";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { ChevronsUpDown, MoreHorizontal, Search } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useConfirm } from "../../context/ConfirmContext";
-import { Button, Logo, PageLoader, UserAvatar } from "../ui";
-import { NAV_GROUPS, MOBILE_NAV } from "./nav";
+import { Button, Logo, Menu, MenuContent, MenuItem, MenuTrigger, PageLoader, UserAvatar } from "../ui";
+import { NAV_GROUPS, MOBILE_NAV, MORE_NAV } from "./nav";
 import UserMenu from "./UserMenu";
 import DemoBanner from "../demo/DemoBanner";
 
@@ -15,6 +15,8 @@ export default function AppLayout() {
   const { user, logout } = useAuth();
   const confirm = useConfirm();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const inMore = MORE_NAV.some((i) => pathname.startsWith(i.to));
   const [search, setSearch] = useState({ open: false, loaded: false });
   const setSearchOpen = (open) => setSearch({ open, loaded: true });
 
@@ -134,6 +136,18 @@ export default function AppLayout() {
               </NavLink>
             </li>
           ))}
+          <li>
+            <Menu>
+              <MenuTrigger>
+                <button className={`w-full flex flex-col items-center justify-center gap-1 h-16 text-[11px] font-medium transition-colors ${inMore ? "text-fg [&>svg]:text-accent" : "text-muted"}`}>
+                  <MoreHorizontal className="size-5" aria-hidden /> More
+                </button>
+              </MenuTrigger>
+              <MenuContent side="top" align="end" className="mb-1">
+                {MORE_NAV.map(({ to, label, icon }) => <MenuItem key={to} icon={icon} onSelect={() => navigate(to)}>{label}</MenuItem>)}
+              </MenuContent>
+            </Menu>
+          </li>
         </ul>
       </nav>
 

@@ -8,6 +8,7 @@ import {
 } from "../components/ui";
 import JobFormModal from "../components/jobs/JobFormModal";
 import JobMenu from "../components/jobs/JobMenu";
+import ApplicationBadge from "../components/agent/ApplicationBadge";
 import { nextAction } from "../components/jobs/JobCard";
 import { ContactModal, InterviewModal } from "../components/jobs/SubItemModals";
 import useFetch from "../hooks/useFetch";
@@ -353,6 +354,10 @@ export default function JobDetails() {
               <Property label="Applied">{fmtDate(job.appliedDate)}</Property>
               <PropertySelect label="Job type" value={job.jobType} options={JOB_TYPES} empty="Not set" onChange={(v) => setProp("jobType", v)} />
               <PropertySelect label="Source" value={job.source} options={SOURCES} empty="Not set" onChange={(v) => setProp("source", v)} />
+              {job.matchScore != null && <Property label="Match">{job.matchScore}%</Property>}
+              {job.applicationStatus && job.applicationStatus !== "saved" && (
+                <Property label="Application"><Link to="/applications" className="inline-block rounded-md"><ApplicationBadge status={job.applicationStatus} /></Link></Property>
+              )}
               <Property label="Salary">{salary ? `${salary} a month` : <span className="text-muted">Not set</span>}</Property>
             </dl>
           </Card>

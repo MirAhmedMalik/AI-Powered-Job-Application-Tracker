@@ -25,7 +25,7 @@ const SORTS = {
 // what a card or a table row shows. Long texts (notes, description) are loaded only on the details page.
 const CARD_FIELDS =
   "company role status link location jobType source priority starred salaryMin salaryMax salaryCurrency " +
-  "appliedDate followUpDate reminderSent interviews._id interviews.title interviews.date interviews.mode createdAt updatedAt";
+  "appliedDate followUpDate reminderSent matchScore applicationStatus interviews._id interviews.title interviews.date interviews.mode createdAt updatedAt";
 
 const toId = (userId) => new mongoose.Types.ObjectId(userId);
 

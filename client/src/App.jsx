@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import AppLayout from "./components/layout/AppLayout";
+import AdaptiveLayout from "./components/layout/AdaptiveLayout";
 import { ProtectedRoute, PublicOnlyRoute } from "./components/layout/RouteGuards";
 import { PageLoader } from "./components/ui/Feedback";
 
@@ -14,6 +15,11 @@ const JobDetails = lazy(() => import("./pages/JobDetails"));
 const Analytics = lazy(() => import("./pages/Analytics"));
 const CalendarPage = lazy(() => import("./pages/Calendar"));
 const AiTools = lazy(() => import("./pages/AiTools"));
+const FindJobs = lazy(() => import("./pages/FindJobs"));
+const Matches = lazy(() => import("./pages/Matches"));
+const Applications = lazy(() => import("./pages/Applications"));
+const ApprovalPreview = lazy(() => import("./pages/ApprovalPreview"));
+const CvPage = lazy(() => import("./pages/Cv"));
 const Settings = lazy(() => import("./pages/Settings"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -26,6 +32,10 @@ const TITLES = {
   "/calendar": "Calendar · JobTracker",
   "/analytics": "Analytics · JobTracker",
   "/ai": "AI tools · JobTracker",
+  "/find": "Find jobs · JobTracker",
+  "/matches": "Matches · JobTracker",
+  "/applications": "Applications · JobTracker",
+  "/cv": "My CV · JobTracker",
   "/settings": "Settings · JobTracker",
 };
 
@@ -33,7 +43,7 @@ const TITLES = {
 function RouteEffects() {
   const { pathname } = useLocation();
   useEffect(() => {
-    document.title = TITLES[pathname] || (pathname.startsWith("/jobs/") ? "Job details · JobTracker" : "JobTracker");
+    document.title = TITLES[pathname] || (pathname.startsWith("/jobs/") ? "Job details · JobTracker" : pathname.startsWith("/applications/") ? "Check application · JobTracker" : "JobTracker");
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
@@ -56,7 +66,16 @@ export default function App() {
           <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/ai" element={<AiTools />} />
+          <Route path="/matches" element={<Matches />} />
+          <Route path="/applications" element={<Applications />} />
+          <Route path="/applications/:id" element={<ApprovalPreview />} />
+          <Route path="/cv" element={<CvPage />} />
           <Route path="/settings" element={<Settings />} />
+        </Route>
+
+        {/* open to everyone */}
+        <Route element={<AdaptiveLayout />}>
+          <Route path="/find" element={<FindJobs />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

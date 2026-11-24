@@ -113,7 +113,7 @@ async def _combobox_options(page: Page, mark: int) -> list[str]:
     try:
         await box.click(timeout=2000)
         options = await _choices(page, box)
-        await options.first.wait_for(state="visible", timeout=1200)
+        await options.first.wait_for(state="visible", timeout=2500)
         texts = await options.all_inner_texts()
         return [t.strip() for t in texts if t.strip()][:300]
     except PlaywrightError:
