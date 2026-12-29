@@ -4,7 +4,51 @@ A full-stack job application tracker with a Kanban pipeline, calendar, analytics
 
 **Stack:** React 18 (Vite) · Tailwind CSS v4 · Radix UI · React Router 7 · Recharts · lucide-react · Node.js · Express · MongoDB Atlas (Mongoose) · JWT · Nodemailer + node-cron · Claude API
 
-> Live demo: _add your Vercel link here_ · Screenshots: _add 2–3 images in `/docs` and link them here_
+---
+
+## Screenshots
+
+### 1. Open the app
+
+Click **Try demo** to explore with sample data, no sign-up needed.
+
+![Open the app](docs/01-landing.png)
+
+### 2. Check your dashboard
+
+See reply rate, interview rate, your pipeline and what is due next.
+
+![Check your dashboard](docs/02-dashboard.png)
+
+### 3. Manage applications
+
+Drag jobs between Saved, Applied, Interview, Offer and Rejected.
+
+![Manage applications](docs/03-jobs-board.png)
+
+### 4. Open a job
+
+Keep notes, the job description, interviews and contacts in one place.
+
+![Open a job](docs/04-job-details.png)
+
+### 5. Review your progress
+
+Find out which sources get replies and how far applications go.
+
+![Review your progress](docs/05-analytics.png)
+
+### 6. Plan ahead
+
+View follow-ups and interviews by month.
+
+![Plan ahead](docs/06-calendar.png)
+
+### 7. Prepare with AI
+
+Check your CV match, write a cover letter or practise interview questions. The demo shows sample answers.
+
+![Prepare with AI](docs/07-ai-tools.png)
 
 ---
 
